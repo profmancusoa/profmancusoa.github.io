@@ -70,6 +70,11 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--tint);border:1px solid var(--line)}
 .det p{margin:0 0 8px}
 .tip{font-size:15px;border-left:3px solid var(--yel);padding-left:10px;color:var(--ink)}
+.rs{margin:10px 0 4px}
+.rs h5{margin:0 0 6px;font:700 18px/1.2 "Barlow Condensed",sans-serif}
+.rest{display:grid;gap:1px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--tint)}
+.rest .addr{color:var(--redt);font-weight:600;font-size:15px}
+.rest span:last-child{font-size:15px;color:var(--mut)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .btn{border:1.5px solid var(--ink);background:var(--bg);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
 .btn.on{background:var(--red);border-color:var(--red);color:#fff}
@@ -100,7 +105,7 @@ textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px;borde
 <header class="hero">
   <div class="wrap">
     <h1>Bergamo, 5 e 6 dicembre</h1>
-    <p>Due famiglie, due giorni. Per ogni fascia scegliete l'opzione sul momento.</p>
+    <p>Due famiglie, due giorni. Per ogni fascia scegliamo l'opzione sul momento.</p>
     <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><span id="ptxt">0 di 10 fasce fatte</span></div>
   </div>
   <svg class="sky" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -153,15 +158,15 @@ textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px;borde
   <section class="info" id="info">
     <h2>Info utili</h2>
     <ul>
-      <li><strong>La Città Alta è ZTL.</strong> Parcheggiate in Città Bassa e salite in funicolare o a piedi.</li>
-      <li><strong>Il biglietto giornaliero ATB</strong> vale su funicolari e bus. Con due famiglie conviene.</li>
+      <li><strong>La Città Alta è ZTL.</strong> Parcheggiamo in Città Bassa e saliamo in funicolare o a piedi.</li>
+      <li><strong>Il biglietto giornaliero ATB</strong> vale su funicolari e bus. Essendo in tanti, ci conviene.</li>
       <li><strong>Fa buio verso le 16:40.</strong> Panorami e cose all'aperto prima, musei e negozi dopo.</li>
-      <li><strong>Il ponte dell'Immacolata è vicino</strong>: aspettatevi folla in Città Alta e coda alle funicolari. Prenotate pranzo, cena ed eventuale escape room.</li>
-      <li><strong>Scarpe comode e qualcosa di caldo</strong>: tra salite e ciottoli si cammina molto.</li>
+      <li><strong>Il ponte dell'Immacolata è vicino</strong>: ci aspetta folla in Città Alta e coda alle funicolari. Prenotiamo pranzo, cena ed eventuale escape room.</li>
+      <li><strong>Scarpe comode e qualcosa di caldo</strong>: tra salite e ciottoli camminiamo molto.</li>
       <li><strong>Emergenze: 112.</strong></li>
       <li>Orari: <a href="https://www.atb.bergamo.it/en/atb-network/tourism-in-bergamo/bergamo-funiculars">funicolari ATB</a>, <a href="https://www.lacarrara.it">Accademia Carrara</a>, <a href="https://www.bergamonews.it/2026/12/01/boom-di-mercatini-e-villaggi-di-natale-dove-trovarli-a-bergamo-e-provincia/938366/">mercatini di Natale</a>, <a href="https://www.comune.bergamo.it/notizie/santa-lucia-2026-bergamo">eventi di Santa Lucia</a>, <a href="https://www.orobietourism.com/visite-guidate/visita-guidata-san-pellegrino-terme/">San Pellegrino Terme</a>, <a href="https://www.santantoniovaltaleggio.it/val-taleggio-cosa-vedere/">Val Taleggio</a>.</li>
     </ul>
-    <p class="small">Gli orari di musei, chiese e funicolari non sono confermati per dicembre: ricontrollateli prima di partire. Scelte, attività fatte e note restano salvate solo su questo telefono.</p>
+    <p class="small">Gli orari di musei, chiese e funicolari non sono confermati per dicembre: ricontrolliamoli prima di partire. Scelte, attività fatte e note restano salvate solo su questo telefono. Gli indirizzi dei ristoranti vengono da guide online: prima di andare controlliamo orari e apertura.</p>
     <p><button class="btn ln" id="reset">Azzera scelte e note</button></p>
   </section>
 </main>
@@ -178,48 +183,64 @@ textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px;borde
 {
 const TAG={coperto:'Al coperto',ragazze:'Piace alle ragazze',cammino:'Molto a piedi',veloce:'Veloce'};
 const DAYS={sab:{n:'Sabato 5 dicembre',sub:'Arrivo verso le 11. Giornata in Città Alta.',d:5},dom:{n:'Domenica 6 dicembre',sub:'Città Bassa e partenza tra le 16 e le 17.',d:6}};
-const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Bergamo');
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q.includes(',')?q:q+', Bergamo');
 const S=[
-{id:'sab-11',day:'sab',t:'11:00',title:'Arrivo e prima esplorazione',hint:'Parcheggiate in Città Bassa: la Città Alta è ZTL.',o:[
- {k:'A',n:'Città Alta classica',tg:['cammino'],w:'Funicolare da Viale Vittorio Emanuele II',du:'circa 2 ore',q:'Funicolare Città Alta',d:"Salite in funicolare fino a Piazza Mercato delle Scarpe, poi a piedi lungo Via Gombito e la Corsarola fino a Piazza Vecchia, con la fontana Contarini, il Palazzo della Ragione e la Biblioteca Angelo Mai. Passando sotto i portici si arriva in Piazza Duomo: Cappella Colleoni e Basilica di Santa Maria Maggiore.",tip:"Le chiese possono chiudere all'ora di pranzo: se trovate chiuso, tornateci nel pomeriggio."},
- {k:'B',n:'Salita a piedi a Porta San Giacomo',tg:['cammino','ragazze'],w:'Porta San Giacomo, sulle Mura',du:'circa 2 ore',q:'Porta San Giacomo',d:"Invece della funicolare salite a piedi fino a Porta San Giacomo, la porta di marmo bianco sulle Mura veneziane: è il punto delle foto più belle sulla Città Bassa. Una volta dentro, scendete per Via San Giacomo e Via Gombito fino a Piazza Vecchia.",tip:"È in salita: fatevi guidare dal percorso a piedi di Maps."},
- {k:'C',n:'Prima la Città Bassa',tg:['coperto'],w:'Sentierone e Via XX Settembre',du:'1–2 ore',q:'Sentierone',d:"Se piove o arrivate tardi, partite dal centro basso: il Sentierone con il Teatro Donizetti, i portici e Via XX Settembre con i negozi. La Città Alta la fate dopo pranzo.",tip:"Dal Sentierone la funicolare per la Città Alta è a una decina di minuti a piedi."}]},
+{id:'sab-11',day:'sab',t:'11:00',title:'Arrivo e prima esplorazione',hint:'Parcheggiamo in Città Bassa: la Città Alta è ZTL.',o:[
+ {k:'A',n:'Città Alta classica',tg:['cammino'],w:'Funicolare da Viale Vittorio Emanuele II',du:'circa 2 ore',q:'Funicolare Città Alta',d:"Saliamo in funicolare fino a Piazza Mercato delle Scarpe, poi a piedi lungo Via Gombito e la Corsarola fino a Piazza Vecchia, con la fontana Contarini, il Palazzo della Ragione e la Biblioteca Angelo Mai. Passando sotto i portici arriviamo in Piazza Duomo: Cappella Colleoni e Basilica di Santa Maria Maggiore.",tip:"Le chiese possono chiudere all'ora di pranzo: se troviamo chiuso, ci torniamo nel pomeriggio."},
+ {k:'B',n:'Salita a piedi a Porta San Giacomo',tg:['cammino','ragazze'],w:'Porta San Giacomo, sulle Mura',du:'circa 2 ore',q:'Porta San Giacomo',d:"Invece della funicolare saliamo a piedi fino a Porta San Giacomo, la porta di marmo bianco sulle Mura veneziane: è il punto delle foto più belle sulla Città Bassa. Una volta dentro, scendiamo per Via San Giacomo e Via Gombito fino a Piazza Vecchia.",tip:"È in salita: seguiamo il percorso a piedi di Maps."},
+ {k:'C',n:'Prima la Città Bassa',tg:['coperto'],w:'Sentierone e Via XX Settembre',du:'1–2 ore',q:'Sentierone',d:"Se piove o arriviamo tardi, partiamo dal centro basso: il Sentierone con il Teatro Donizetti, i portici e Via XX Settembre con i negozi. La Città Alta la facciamo dopo pranzo.",tip:"Dal Sentierone la funicolare per la Città Alta è a una decina di minuti a piedi."}]},
 {id:'sab-13',day:'sab',t:'13:00',title:'Pranzo',o:[
- {k:'A',n:'Trattoria tipica in Città Alta',tg:['coperto'],w:'Corsarola e dintorni',du:'1 ora e mezza',q:'Via Gombito',d:"Casoncelli (ravioli con burro, salvia e pancetta), polenta e formaggi delle valli come taleggio, Branzi e formai de mut.",tip:"Prenotate: con due famiglie e il ponte vicino i locali si riempiono."},
- {k:'B',n:'Pranzo veloce sulla Corsarola',tg:['ragazze','veloce'],w:'Via Gombito, Via Colleoni',du:'45 minuti',q:'Via Colleoni',d:"Focaccia, pizza al taglio o panini da mangiare passeggiando. Resta più tempo per girare.",tip:"Lasciate spazio per la merenda dalla Marianna più tardi."},
- {k:'C',n:'Pranzo in Città Bassa',tg:['coperto'],w:'Centro, zona Sentierone',du:'1 ora',q:'Via XX Settembre',d:"Se la mattina siete rimasti in basso, pranzate lì e salite subito dopo in funicolare.",tip:""}]},
+ {k:'A',n:'Trattoria tipica in Città Alta',tg:['coperto'],w:'Corsarola e dintorni',du:'1 ora e mezza',q:'Via Gombito',d:"Casoncelli (ravioli con burro, salvia e pancetta), polenta e formaggi delle valli come taleggio, Branzi e formai de mut.",tip:"Prenotiamo: siamo in tanti e con il ponte vicino i locali si riempiono.",r:[
+  {n:'Trattoria Da Ornella',a:'Via Gombito 15',d:'Trattoria classica sulla Corsarola: casoncelli, polenta e coniglio.'},
+  {n:'Il Circolino',a:'Vicolo Sant\'Agata 19',d:'In un antico convento, poi carcere. Ambiente grande, comodo per un gruppo.'},
+  {n:'Trattoria del Teatro',a:'Piazza Mascheroni 3/A',d:'Cucina bergamasca tradizionale, porzioni generose.'}]},
+ {k:'B',n:'Pranzo veloce sulla Corsarola',tg:['ragazze','veloce'],w:'Via Gombito, Via Colleoni',du:'45 minuti',q:'Via Colleoni',d:"Focaccia, pizza al taglio o panini da mangiare passeggiando. Ci resta più tempo per girare.",tip:"Lasciamo spazio per la merenda dalla Marianna più tardi."},
+ {k:'C',n:'Pranzo in Città Bassa',tg:['coperto'],w:'Centro, zona Sentierone',du:'1 ora',q:'Via XX Settembre',d:"Se la mattina siamo rimasti in basso, pranziamo lì e saliamo subito dopo in funicolare.",tip:"",r:[
+  {n:'Caffè Balzer',a:'Portici del Sentierone 41',d:'Caffè storico dal 1850, con bistrot a pranzo e pasticceria.'},
+  {n:'Caprizza',a:'Piazza Sant\'Anna 1',d:'Pizzeria napoletana con forno a legna.'}]}]},
 {id:'sab-1430',day:'sab',t:'14:30',title:'Pomeriggio in Città Alta',o:[
- {k:'A',n:'Campanone, Rocca e Mura',tg:['cammino','ragazze'],w:'Piazza Vecchia, poi la Rocca',du:'1 ora e mezza',q:'Campanone Torre Civica',d:"Salite sul Campanone, la Torre Civica di Piazza Vecchia, che ha l'ascensore: dall'alto si vede tutta la città. Poi la Rocca con il Parco della Rimembranza e un tratto delle Mura veneziane, patrimonio UNESCO, fino a Colle Aperto.",tip:"Controllate l'orario invernale del Campanone."},
+ {k:'A',n:'Campanone, Rocca e Mura',tg:['cammino','ragazze'],w:'Piazza Vecchia, poi la Rocca',du:'1 ora e mezza',q:'Campanone Torre Civica',d:"Saliamo sul Campanone, la Torre Civica di Piazza Vecchia, che ha l'ascensore: dall'alto si vede tutta la città. Poi la Rocca con il Parco della Rimembranza e un tratto delle Mura veneziane, patrimonio UNESCO, fino a Colle Aperto.",tip:"Controlliamo l'orario invernale del Campanone."},
  {k:'B',n:'Un museo al caldo',tg:['coperto'],w:'Piazza Cittadella o Piazza Vecchia',du:'1 ora',q:'Museo di Scienze Naturali Enrico Caffi',d:"Il Museo di Scienze Naturali Caffi in Piazza Cittadella ha scheletri, animali e minerali. In alternativa il Palazzo del Podestà, sede del Museo delle storie di Bergamo, racconta la città nel Cinquecento.",tip:""},
- {k:'C',n:'Giro libero',tg:['ragazze'],w:'Corsarola e Piazza Vecchia',du:'1 ora',q:'Piazza Vecchia',d:"Le ragazze girano la Corsarola da sole tra negozietti, foto e dolci, mentre i genitori si prendono un caffè in Piazza Vecchia.",tip:"Fissate un orario e un punto di ritrovo, per esempio sotto il Palazzo della Ragione."}]},
-{id:'sab-16',day:'sab',t:'16:00',title:'Tramonto',hint:"Il sole tramonta verso le 16:40: è la fascia da non spostare. In ogni caso, passate dalla Marianna a Colle Aperto, dove è nata la stracciatella.",o:[
- {k:'A',n:'Castello di San Vigilio',tg:['ragazze','cammino'],w:'Funicolare da Colle Aperto',du:'1 ora e mezza',q:'Castello di San Vigilio',d:"La funicolare di San Vigilio parte da Colle Aperto. Dall'arrivo pochi minuti a piedi portano al castello: si vedono la Città Alta intera e la pianura, e nelle giornate limpide anche gli Appennini.",tip:"Con la coda alla funicolare, salite almeno mezz'ora prima del tramonto."},
+ {k:'C',n:'Giro libero',tg:['ragazze'],w:'Corsarola e Piazza Vecchia',du:'1 ora',q:'Piazza Vecchia',d:"Le ragazze girano la Corsarola da sole tra negozietti, foto e dolci, mentre noi genitori ci prendiamo un caffè in Piazza Vecchia.",tip:"Fissiamo un orario e un punto di ritrovo, per esempio sotto il Palazzo della Ragione."}]},
+{id:'sab-16',day:'sab',t:'16:00',title:'Tramonto',hint:"Il sole tramonta verso le 16:40: è la fascia da non spostare. In ogni caso passiamo dalla Marianna, in Largo Colle Aperto, dove è nata la stracciatella.",o:[
+ {k:'A',n:'Castello di San Vigilio',tg:['ragazze','cammino'],w:'Funicolare da Colle Aperto',du:'1 ora e mezza',q:'Castello di San Vigilio',d:"La funicolare di San Vigilio parte da Colle Aperto. Dall'arrivo, pochi minuti a piedi ci portano al castello: si vedono la Città Alta intera e la pianura, e nelle giornate limpide anche gli Appennini.",tip:"Se c'è coda alla funicolare, saliamo almeno mezz'ora prima del tramonto."},
  {k:'B',n:'Tramonto dalle Mura',tg:['veloce'],w:'Mura verso Porta San Giacomo',du:'45 minuti',q:'Mura venete Bergamo',d:"Senza salire a San Vigilio: il tratto di Mura tra Colle Aperto e Porta San Giacomo guarda verso ovest e sud, con la pianura che si accende.",tip:""},
  {k:'C',n:'Cioccolata al caldo',tg:['coperto','veloce'],w:'Città Alta',du:'45 minuti',q:'La Marianna Colle Aperto',d:"Con nebbia o pioggia il panorama non vale la salita: meglio una cioccolata in un bar della Città Alta e la stracciatella della Marianna.",tip:""}]},
 {id:'sab-18',day:'sab',t:'18:00',title:'Natale e aperitivo',o:[
- {k:'A',n:'Villaggio di Natale',tg:['ragazze'],w:'Piazzale Alpini, vicino alla stazione',du:'1 ora',q:'Piazzale Alpini',d:"Il mercatino Villaggio di Natale di Piazzale Alpini, con casette, luci e cose da mangiare. Aperto dalle 9:30 alle 20.",tip:"Chiude alle 20: arrivateci entro le 19."},
- {k:'B',n:'Shopping in centro',tg:['ragazze','coperto'],w:'Via XX Settembre',du:'1–2 ore',q:'Via XX Settembre',d:"La via dello shopping di Bergamo, con le vetrine di Natale. Le ragazze possono girare da sole mentre i genitori si fermano per un aperitivo.",tip:""},
+ {k:'A',n:'Villaggio di Natale',tg:['ragazze'],w:'Piazzale Alpini, vicino alla stazione',du:'1 ora',q:'Piazzale Alpini',d:"Il mercatino Villaggio di Natale di Piazzale Alpini, con casette, luci e cose da mangiare. Aperto dalle 9:30 alle 20.",tip:"Chiude alle 20: arriviamo entro le 19."},
+ {k:'B',n:'Shopping in centro',tg:['ragazze','coperto'],w:'Via XX Settembre',du:'1–2 ore',q:'Via XX Settembre',d:"La via dello shopping di Bergamo, con le vetrine di Natale. Le ragazze girano da sole e noi genitori ci fermiamo per un aperitivo.",tip:""},
  {k:'C',n:'Pausa in hotel',tg:['coperto'],w:'Hotel',du:'1 ora',q:'Bergamo centro',d:"Una doccia e un'ora di riposo prima di cena. Dopo una giornata di salite non è tempo perso.",tip:""},
- {k:'D',n:'Oriocenter di sera',tg:['ragazze','coperto'],w:"Orio al Serio, vicino all'aeroporto",du:'2–3 ore, cena compresa',q:'Oriocenter',d:"Se domenica volete tenervi il pomeriggio per altro, il centro commerciale si può fare il sabato sera: shopping e poi cena in uno dei tanti ristoranti all'interno. Dal centro di Bergamo sono circa 15 minuti in auto.",tip:"Il sabato sera, con il Natale vicino, c'è molta gente: controllate l'orario di chiusura dei negozi."}]},
+ {k:'D',n:'Oriocenter di sera',tg:['ragazze','coperto'],w:"Orio al Serio, vicino all'aeroporto",du:'2–3 ore, cena compresa',q:'Oriocenter',d:"Se domenica vogliamo tenerci il pomeriggio per altro, il centro commerciale lo facciamo il sabato sera: shopping e poi cena in uno dei tanti ristoranti all'interno. Dal centro di Bergamo sono circa 15 minuti in auto.",tip:"Il sabato sera, con il Natale vicino, c'è molta gente: controlliamo l'orario di chiusura dei negozi."}]},
 {id:'sab-20',day:'sab',t:'20:00',title:'Cena e serata',o:[
- {k:'A',n:'Cena in Città Alta',tg:[],w:'Città Alta',du:'2 ore',q:'Città Alta',d:"Di sera la Città Alta illuminata è bellissima e più tranquilla.",tip:"Prenotate e controllate l'orario dell'ultima funicolare per scendere."},
- {k:'B',n:'Cena in Città Bassa',tg:['coperto'],w:'Centro',du:'1 ora e mezza',q:'Bergamo centro',d:"La scelta più comoda se siete stanchi o se l'hotel è in basso.",tip:""},
+ {k:'A',n:'Cena in Città Alta',tg:[],w:'Città Alta',du:'2 ore',q:'Città Alta',d:"Di sera la Città Alta illuminata è bellissima e più tranquilla.",tip:"Prenotiamo e controlliamo l'orario dell'ultima funicolare per scendere.",r:[
+  {n:'Ristorante Pizzeria Da Mimmo',a:'Via Bartolomeo Colleoni 17',d:'Aperto dal 1956: piatti bergamaschi e anche pizza, così ognuno trova qualcosa.'},
+  {n:'Antica Trattoria La Colombina',a:'Via Borgo Canale 12',d:'Appena fuori da Colle Aperto, con vista sulle colline.'},
+  {n:'Il Circolino',a:'Vicolo Sant\'Agata 19',d:'Se non ci siamo stati a pranzo: ambiente grande e informale.'}]},
+ {k:'B',n:'Cena in Città Bassa',tg:['coperto'],w:'Centro',du:'1 ora e mezza',q:'Bergamo centro',d:"La scelta più comoda se siamo stanchi o se l'hotel è in basso.",tip:"",r:[
+  {n:'Gennaro e Pia',a:'Via Borgo Palazzo 41/B',d:'Ristorante pizzeria, a circa un chilometro dal Sentierone.'},
+  {n:'Caprizza',a:'Piazza Sant\'Anna 1',d:'Pizzeria napoletana con forno a legna.'}]},
  {k:'C',n:'Mura di notte e i 100 rintocchi',tg:['ragazze','cammino'],w:'Mura e Piazza Vecchia',du:'1 ora',q:'Piazza Vecchia',d:"Dopo cena, passeggiata sulle Mura illuminate. Alle 22 il Campanone suona 100 rintocchi: un tempo segnalava la chiusura delle porte della città.",tip:""}]},
 {id:'dom-0930',day:'dom',t:'9:30',title:'Mattina',o:[
- {k:'A',n:'Accademia Carrara',tg:['coperto'],w:'Piazza Giacomo Carrara',du:'1–1,5 ore',q:'Accademia Carrara',d:"Una delle pinacoteche più belle d'Italia: Raffaello, Botticelli, Mantegna, Lotto e Moroni. Fino al 31 dicembre c'è anche il progetto di Chiara Camoni, arte contemporanea.",tip:"Per le ragazze: sceglietevi tre quadri a testa e raccontateveli."},
- {k:'B',n:'Escape room',tg:['ragazze','coperto'],w:'Diverse sedi in città',du:'1 ora e mezza',q:'escape room',d:"Due famiglie in sfida, o tutti insieme in squadra. Di solito piace molto a quell'età.",tip:"Va prenotata in anticipo."},
+ {k:'A',n:'Accademia Carrara',tg:['coperto'],w:'Piazza Giacomo Carrara',du:'1–1,5 ore',q:'Accademia Carrara',d:"Una delle pinacoteche più belle d'Italia: Raffaello, Botticelli, Mantegna, Lotto e Moroni. Fino al 31 dicembre c'è anche il progetto di Chiara Camoni, arte contemporanea.",tip:"Gioco per le ragazze: ognuna sceglie tre quadri e ce li racconta."},
+ {k:'B',n:'Escape room',tg:['ragazze','coperto'],w:'Diverse sedi in città',du:'1 ora e mezza',q:'escape room',d:"Le due famiglie in sfida, o tutti insieme in squadra.",tip:"Va prenotata in anticipo."},
  {k:'C',n:'Città Alta di mattina',tg:['cammino'],w:'Città Alta',du:'2 ore',q:'Città Alta',d:"Per vedere quello che sabato è saltato, con meno gente rispetto al pomeriggio.",tip:""},
- {k:'D',n:'Mattina lenta',tg:['coperto','veloce'],w:'Pasticceria in centro',du:'quanto serve',q:'pasticceria',d:"Si dorme di più e si fa una lunga colazione tutti insieme.",tip:""},
- {k:'E',n:'Gita in valle: San Pellegrino e Val Taleggio',tg:[],w:'Val Brembana, circa 40 minuti in auto per San Pellegrino',du:'tutta la giornata',q:'San Pellegrino Terme',d:"Partenza verso le 9. Alle 9:45 siete a San Pellegrino Terme, la cittadina dell'acqua famosa nel mondo: passeggiata di circa un'ora lungo il fiume Brembo tra gli edifici Liberty, cioè il Casinò, il Grand Hotel e le Terme. Lo stabilimento di imbottigliamento non fa visite aperte al pubblico. Verso le 11 proseguite per la Val Taleggio, circa 40 minuti di strada, per il formaggio: continua nelle fasce di pranzo e del pomeriggio.",tip:"Le strade della valle sono strette e piene di curve: se qualcuno soffre la macchina, tenetene conto."}]},
+ {k:'D',n:'Mattina lenta',tg:['coperto','veloce'],w:'Pasticceria in centro',du:'quanto serve',q:'Caffè Balzer',d:"Dormiamo di più e facciamo una lunga colazione tutti insieme, per esempio da Balzer sul Sentierone.",tip:""},
+ {k:'E',n:'Gita in valle: San Pellegrino e Val Taleggio',tg:[],w:'Val Brembana, circa 40 minuti in auto per San Pellegrino',du:'tutta la giornata',q:'San Pellegrino Terme',d:"Partiamo verso le 9. Alle 9:45 siamo a San Pellegrino Terme, la cittadina dell'acqua famosa nel mondo: passeggiata di circa un'ora lungo il Brembo tra gli edifici Liberty, cioè il Casinò, il Grand Hotel e le Terme. Lo stabilimento di imbottigliamento non fa visite aperte al pubblico. Verso le 11 proseguiamo per la Val Taleggio, circa 40 minuti di strada, per il formaggio: la gita continua nelle fasce del pranzo e del pomeriggio.",tip:"Le strade della valle sono strette e piene di curve: teniamone conto se qualcuno soffre la macchina."}]},
 {id:'dom-12',day:'dom',t:'12:00',title:'Pranzo',o:[
- {k:'A',n:'Pranzo in Città Bassa',tg:['coperto'],w:'Centro',du:'1 ora e mezza',q:'Bergamo centro',d:"Poi un dolce tipico: la polenta e osei, una cupola di pan di Spagna e crema ricoperta di marzapane giallo con gli uccellini di cioccolato.",tip:""},
- {k:'B',n:"Pranzo all'Oriocenter",tg:['ragazze','coperto'],w:'Orio al Serio',du:'1 ora',q:'Oriocenter',d:"Comodo se il pomeriggio lo passate lì: i ristoranti e i fast food del centro commerciale accontentano tutti.",tip:""},
- {k:'C',n:'Taleggio in Val Taleggio',tg:[],w:'Magrèra e Peghera, Val Taleggio',du:'2–3 ore, pranzo compreso',q:'Cooperativa Sant\'Antonio Valtaleggio',d:"Il taleggio nasce qui. La Cooperativa Sant'Antonio, in località Magrèra, ha uno spaccio con sala degustazione e, su prenotazione, fa vedere la stalla e il caseificio. A Peghera ci sono le aziende di stagionatura e una sede dell'Ecomuseo con i video su come il formaggio matura, anche nelle grotte naturali. Poi pranzo in valle con polenta e taleggio.",tip:"Telefonate prima: di domenica e a dicembre visite e spaccio potrebbero essere chiusi."}]},
+ {k:'A',n:'Pranzo in Città Bassa',tg:['coperto'],w:'Centro',du:'1 ora e mezza',q:'Bergamo centro',d:"Poi un dolce tipico: la polenta e osei, una cupola di pan di Spagna e crema ricoperta di marzapane giallo con gli uccellini di cioccolato.",tip:"",r:[
+  {n:'Caffè Balzer',a:'Portici del Sentierone 41',d:'Bistrot a pranzo, e la polenta e osei la troviamo in pasticceria.'},
+  {n:'Caprizza',a:'Piazza Sant\'Anna 1',d:'Pizzeria napoletana con forno a legna.'},
+  {n:'Gennaro e Pia',a:'Via Borgo Palazzo 41/B',d:'Ristorante pizzeria, comodo anche per un gruppo.'}]},
+ {k:'B',n:"Pranzo all'Oriocenter",tg:['ragazze','coperto'],w:'Orio al Serio',du:'1 ora',q:'Oriocenter',d:"Comodo se il pomeriggio lo passiamo lì: i ristoranti e i fast food del centro commerciale accontentano tutti.",tip:""},
+ {k:'C',n:'Taleggio in Val Taleggio',tg:[],w:'Magrèra e Peghera, Val Taleggio',du:'2–3 ore, pranzo compreso',q:'Cooperativa Sant\'Antonio Valtaleggio',d:"Il taleggio nasce qui. La Cooperativa Sant'Antonio, in località Magrèra, ha uno spaccio con sala degustazione e, su prenotazione, fa vedere la stalla e il caseificio. A Peghera ci sono le aziende di stagionatura e una sede dell'Ecomuseo con i video su come il formaggio matura, anche nelle grotte naturali. Poi pranzo in valle con polenta e taleggio.",tip:"Telefoniamo prima: di domenica e a dicembre visite, spaccio e ristoranti potrebbero essere chiusi.",r:[
+  {n:'Bar Ristorante Sciovia',a:'Via Sciovie 68, Peghera di Taleggio',d:'Cucina casalinga, tagliolini al taleggio. Tel. 0345 47338.'},
+  {n:'Albergo Ristorante dell\'Angelo',a:'Via Centro 42, Vedeseta',d:'Polenta taragna e cinghiale, piatti al taleggio. Tel. 0345 47073.'},
+  {n:'Al Palazz dol Miro',a:'Via Antonio Arnoldi 355, Peghera di Taleggio',d:'Polenta con arrosto e anche pizza. Tel. 329 0056936.'}]}]},
 {id:'dom-1430',day:'dom',t:'14:30',title:'Ultima tappa',o:[
- {k:'A',n:'Oriocenter',tg:['ragazze','coperto'],w:"Orio al Serio, vicino all'aeroporto",du:'1–2 ore',q:'Oriocenter',d:"Uno dei centri commerciali più grandi d'Italia, con centinaia di negozi tra abbigliamento, sport, tecnologia e cosmetica, e una grande area ristoranti. È di fronte all'aeroporto e vicino al casello di Bergamo dell'A4: comodo come ultima tappa prima di partire.",tip:"È enorme: decidete un punto e un orario di ritrovo, così le ragazze possono girare per conto loro. Domenica pomeriggio a dicembre il parcheggio si riempie: arrivate presto."},
+ {k:'A',n:'Oriocenter',tg:['ragazze','coperto'],w:"Orio al Serio, vicino all'aeroporto",du:'1–2 ore',q:'Oriocenter',d:"Uno dei centri commerciali più grandi d'Italia, con centinaia di negozi tra abbigliamento, sport, tecnologia e cosmetica, e una grande area ristoranti. È di fronte all'aeroporto e vicino al casello di Bergamo dell'A4: comodo come ultima tappa prima di partire.",tip:"È enorme: decidiamo un punto e un orario di ritrovo, così le ragazze girano per conto loro. La domenica pomeriggio di dicembre il parcheggio si riempie: arriviamo presto."},
  {k:'B',n:'Mercatino di Seriate',tg:[],w:'Piazza Donatori di Sangue, Seriate',du:'1 ora',q:'Piazza Donatori di Sangue, Seriate',d:"Mercatino di Santa Lucia, dalle 9 alle 19, con hobbisti e artigiani. Seriate è a pochi minuti dalla città.",tip:""},
  {k:'C',n:'Ultimo giro in centro',tg:['veloce'],w:'Piazzale Alpini e Via XX Settembre',du:'1 ora',q:'Piazzale Alpini',d:"Un ultimo passaggio al Villaggio di Natale e in Via XX Settembre, poi in macchina.",tip:""},
- {k:'D',n:'Rientro dalla valle',tg:['veloce'],w:'Val Taleggio, verso casa',du:'circa 1 ora e 15 fino a Bergamo',q:'Val Taleggio',d:"Se avete fatto la gita in valle, ripartite verso le 15. Se andate verso ovest, cioè verso Lecco o Milano, potete partire direttamente dalla valle; se andate verso est, conviene ripassare da Bergamo.",tip:""}]},
+ {k:'D',n:'Rientro dalla valle',tg:['veloce'],w:'Val Taleggio, verso casa',du:'circa 1 ora e 15 fino a Bergamo',q:'Val Taleggio',d:"Se abbiamo fatto la gita in valle, ripartiamo verso le 15. Se andiamo verso ovest, cioè verso Lecco o Milano, possiamo partire direttamente dalla valle; se andiamo verso est, conviene ripassare da Bergamo.",tip:""}]},
 {id:'dom-16',day:'dom',t:'16:00',title:'Partenza',o:[
  {k:'A',n:'Si riparte',tg:[],w:'',du:'',q:'',d:"Prima di salire in macchina: una foto di gruppo, i bagagli e un ultimo controllo che non manchi niente in hotel.",tip:""}]}
 ];
@@ -260,6 +281,7 @@ function detail(s,o){
   ${o.w||o.du?`<div class="meta">${o.w?`<span>${o.w}</span>`:''}${o.du?`<span>${o.du}</span>`:''}</div>`:''}
   ${o.tg.length?`<div class="tags">${o.tg.map(t=>`<span class="tag">${TAG[t]}</span>`).join('')}</div>`:''}
   <p>${o.d}</p>${o.tip?`<p class="tip">${o.tip}</p>`:''}
+  ${o.r?`<div class="rs"><h5>Dove mangiare</h5>${o.r.map(r=>`<a class="rest" href="${M(r.n+', '+r.a+(r.a.includes(',')?'':', Bergamo'))}" target="_blank" rel="noopener"><strong>${r.n}</strong><span class="addr">${r.a}</span><span>${r.d}</span></a>`).join('')}</div>`:''}
   <div class="acts"><button class="btn${p?' on':''}" data-a="pick" data-s="${s.id}" data-k="${o.k}">${p?'Scelta':'Scegliamo questa'}</button>
   <button class="btn${dn?' ok':''}" data-a="done" data-s="${s.id}" data-k="${o.k}">${dn?'✓ Fatto':'Segna come fatto'}</button>
   ${o.q?`<a class="btn ln" href="${M(o.q)}" target="_blank" rel="noopener">Mappa</a>`:''}</div></div>`;
