@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guida Bergamo weekend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a pocket guidebook for two families, used many times over two days
+   IDEA the funicular timetable board of Città Alta: big hanging times, red-and-yellow city colours
+   PICTURE a skyline band of Città Alta on its Venetian walls at sunset, San Vigilio behind
+   COLOUR white ground, Bergamo red #a3162b dominant, sandstone #d8b98a support, coat-of-arms yellow #f2b705 accent
+   TYPE Barlow Condensed for times and titles + Source Sans 3 for text
+   LAYOUT red band with title and skyline, sticky day tabs, one vertical timeline column, sticky prev/next bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150c0e);--ink:light-dark(#1d1415,#f4ebe6);--mut:light-dark(#6b5a57,#bba9a3);--red:light-dark(#a3162b,#7a0f1f);--redt:light-dark(#a3162b,#ff6b7d);--stone:light-dark(#d8b98a,#8a6d47);--tint:light-dark(#f8f1e7,#22161a);--line:light-dark(#e6d9c7,#3a2a2c);--yel:#f2b705;--ok:light-dark(#1f7a43,#5fd08e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:0}
+.hero h1{font:700 clamp(36px,9vw,52px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.hero p{margin:6px 0 0;font-size:16px;opacity:.92}
+.prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:600}
+.bar{flex:1;max-width:220px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .4s}
+.sky{display:block;width:100%;height:150px;margin-top:-6px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:9px 14px;border-radius:22px;background:var(--tint);min-height:44px;display:flex;align-items:center}
+.tabs a.on{background:var(--red);color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;align-items:center}
+.filters span{color:var(--mut);font-size:15px;margin-right:2px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:22px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dayh{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:28px 0 6px;color:var(--redt)}
+.dayh small{display:block;font:400 15px/1.4 "Source Sans 3",sans-serif;color:var(--mut)}
+.slot{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 12px;position:relative;padding:14px 0 18px}
+.slot::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--line)}
+.time{position:relative;font:700 26px/1 "Barlow Condensed",sans-serif;text-align:right;padding-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time span{position:relative;background:var(--bg);padding:2px 0 4px}
+.dot{position:absolute;left:24px;top:40px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2.5px solid var(--stone);z-index:1}
+.slot.done .dot{background:var(--ok);border-color:var(--ok)}
+.slot.now .dot{background:var(--yel);border-color:var(--yel);box-shadow:0 0 0 5px color-mix(in srgb,var(--yel) 35%,transparent)}
+.card{background:var(--tint);border-radius:14px;padding:14px 14px 12px;border:1px solid var(--line)}
+.slot.now .card{border-color:var(--yel);border-width:2px}
+.ch{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ch h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.badge{font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--yel);color:#1d1415;white-space:nowrap}
+.badge.g{background:var(--ok);color:#fff}
+.hint{margin:6px 0 0;color:var(--mut);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px 8px 8px;min-height:44px;font-weight:600;font-size:15px;max-width:100%}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--stone);color:#1d1415;font:700 17px/1 "Barlow Condensed",sans-serif}
+.opt.sel{border-color:var(--redt);box-shadow:inset 0 0 0 1px var(--redt)}
+.opt.pick b{background:var(--red);color:#fff}
+.opt.fin b{background:var(--ok);color:#fff}
+.opt.dim{opacity:.38}
+.opt.match{border-color:var(--yel)}
+.det{margin-top:12px;background:var(--bg);border-radius:12px;padding:14px;border:1px solid var(--line)}
+.det h4{margin:0;font:700 21px/1.15 "Barlow Condensed",sans-serif}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 8px;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--tint);border:1px solid var(--line)}
+.det p{margin:0 0 8px}
+.tip{font-size:15px;border-left:3px solid var(--yel);padding-left:10px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1.5px solid var(--ink);background:var(--bg);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ln{border-color:var(--line)}
+.notes{margin-top:10px}
+.notes label{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;min-height:48px}
+.info{margin:34px 0 10px}
+.info h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;color:var(--redt);margin:0 0 10px}
+.info ul{margin:0;padding-left:20px}
+.info li{margin-bottom:8px}
+.info a{color:var(--redt)}
+.small{font-size:14px;color:var(--mut);margin-top:16px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--red);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px}
+.nav button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:12px;min-height:48px;padding:0 14px;font-weight:700}
+.nav .mid{text-align:center;line-height:1.2;background:transparent;overflow:hidden}
+.nav .mid small{display:block;font-weight:400;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:7;max-width:calc(100% - 32px)}
+.toast.show{display:flex}
+.toast button{background:var(--yel);color:#1d1415;border:0;border-radius:8px;padding:8px 12px;font-weight:700;min-height:40px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+@media (max-width:420px){.slot{grid-template-columns:50px minmax(0,1fr);gap:0 10px}.slot::before{left:24px}.dot{left:18px}.time{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Bergamo, 5 e 6 dicembre</h1>
+    <p>Due famiglie, due giorni. Per ogni fascia scegliete l'opzione sul momento.</p>
+    <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><span id="ptxt">0 di 10 fasce fatte</span></div>
+  </div>
+  <svg class="sky" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3162b"/><stop offset="1" stop-color="#d9483a"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7cfa6"/><stop offset="1" stop-color="#c79f68"/></linearGradient>
+    </defs>
+    <rect width="400" height="150" fill="url(#g1)"/>
+    <circle cx="318" cy="92" r="26" fill="#f2b705"/>
+    <circle cx="318" cy="92" r="38" fill="#f2b705" opacity=".18"/>
+    <path d="M0 150V58Q34 30 72 40Q118 54 150 96L160 150Z" fill="#c4434a"/>
+    <rect x="48" y="26" width="16" height="16" fill="#d9786e"/><rect x="56" y="26" width="8" height="16" fill="#b95a55"/>
+    <rect x="44" y="22" width="24" height="5" fill="#e59a8c"/>
+    <path d="M60 46L150 120" stroke="#e59a8c" stroke-width="1.5"/>
+    <path d="M0 150V124L52 122L64 112L268 112L284 124L400 128V150Z" fill="url(#g2)"/>
+    <path d="M52 122L64 112L268 112L284 124" fill="none" stroke="#f6e5c8" stroke-width="2"/>
+    <path d="M64 112L52 150H0V124L52 122Z" fill="#a98557" opacity=".55"/>
+    <g fill="#d6b27c">
+      <rect x="70" y="92" width="28" height="20"/><rect x="100" y="86" width="22" height="26"/><rect x="226" y="90" width="30" height="22"/><rect x="258" y="96" width="18" height="16"/><rect x="196" y="94" width="26" height="18"/>
+    </g>
+    <g fill="#b88b55"><rect x="88" y="92" width="10" height="20"/><rect x="114" y="86" width="8" height="26"/><rect x="246" y="90" width="10" height="22"/></g>
+    <rect x="124" y="44" width="11" height="68" fill="#d6b27c"/><rect x="130" y="44" width="5" height="68" fill="#a98557"/>
+    <rect x="146" y="38" width="20" height="74" fill="#e2c391"/><rect x="157" y="38" width="9" height="74" fill="#b88b55"/>
+    <path d="M143 38H169V32H143Z" fill="#f0dab2"/><rect x="151" y="20" width="10" height="12" fill="#e2c391"/><path d="M149 20L156 10L163 20Z" fill="#a3162b"/>
+    <rect x="152" y="50" width="6" height="9" fill="#7a5a36"/>
+    <rect x="172" y="74" width="34" height="38" fill="#e2c391"/><rect x="190" y="74" width="16" height="38" fill="#b88b55"/>
+    <path d="M174 74Q189 46 204 74Z" fill="#9fb3a3"/><path d="M189 51Q199 58 204 74H189Z" fill="#7d9282"/><rect x="186" y="42" width="6" height="10" fill="#e2c391"/>
+    <rect x="212" y="52" width="10" height="60" fill="#d6b27c"/><rect x="217" y="52" width="5" height="60" fill="#a98557"/><path d="M210 52L217 36L224 52Z" fill="#8a6d47"/>
+    <rect x="276" y="98" width="30" height="14" fill="#d6b27c"/><path d="M276 98Q291 86 306 98Z" fill="#c79f68"/>
+    <path d="M300 150L360 124" stroke="#7a0f1f" stroke-width="2"/>
+    <g id="car"><rect x="318" y="132" width="16" height="10" rx="2" fill="#a3162b" transform="rotate(-23 326 137)"/><rect x="321" y="133" width="10" height="4" fill="#f2b705" transform="rotate(-23 326 137)"/></g>
+  </svg>
+</header>
+
+<nav class="tabs" aria-label="Giorni"><div class="wrap">
+  <a href="#sab-11" data-d="sab">Sabato 5</a>
+  <a href="#dom-0930" data-d="dom">Domenica 6</a>
+  <a href="#info" data-d="info">Info utili</a>
+</div></nav>
+
+<main class="wrap">
+  <div class="filters" role="group" aria-label="Evidenzia le opzioni">
+    <span>Evidenzia:</span>
+    <button class="chip" id="f-coperto" data-f="coperto" aria-pressed="false">Piove</button>
+    <button class="chip" id="f-ragazze" data-f="ragazze" aria-pressed="false">Per le ragazze</button>
+    <button class="chip" id="f-stanchi" data-f="stanchi" aria-pressed="false">Siamo stanchi</button>
+  </div>
+  <div id="tl"></div>
+
+  <section class="info" id="info">
+    <h2>Info utili</h2>
+    <ul>
+      <li><strong>La Città Alta è ZTL.</strong> Parcheggiate in Città Bassa e salite in funicolare o a piedi.</li>
+      <li><strong>Il biglietto giornaliero ATB</strong> vale su funicolari e bus. Con due famiglie conviene.</li>
+      <li><strong>Fa buio verso le 16:40.</strong> Panorami e cose all'aperto prima, musei e negozi dopo.</li>
+      <li><strong>Il ponte dell'Immacolata è vicino</strong>: aspettatevi folla in Città Alta e coda alle funicolari. Prenotate pranzo, cena ed eventuale escape room.</li>
+      <li><strong>Scarpe comode e qualcosa di caldo</strong>: tra salite e ciottoli si cammina molto.</li>
+      <li><strong>Emergenze: 112.</strong></li>
+      <li>Orari: <a href="https://www.atb.bergamo.it/en/atb-network/tourism-in-bergamo/bergamo-funiculars">funicolari ATB</a>, <a href="https://www.lacarrara.it">Accademia Carrara</a>, <a href="https://www.bergamonews.it/2026/12/01/boom-di-mercatini-e-villaggi-di-natale-dove-trovarli-a-bergamo-e-provincia/938366/">mercatini di Natale</a>, <a href="https://www.comune.bergamo.it/notizie/santa-lucia-2026-bergamo">eventi di Santa Lucia</a>.</li>
+    </ul>
+    <p class="small">Gli orari di musei, chiese e funicolari non sono confermati per dicembre: ricontrollateli prima di partire. Scelte, attività fatte e note restano salvate solo su questo telefono.</p>
+    <p><button class="btn ln" id="reset">Azzera scelte e note</button></p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Annulla</button></div>
+
+<nav class="nav" aria-label="Fasce orarie"><div class="wrap">
+  <button id="prev" aria-label="Fascia precedente">‹ Prima</button>
+  <button class="mid" id="now"><span id="ntitle">Adesso</span><small id="nsub"></small></button>
+  <button id="next" aria-label="Fascia successiva">Dopo ›</button>
+</div></nav>
+
+<script>
+{
+const TAG={coperto:'Al coperto',ragazze:'Piace alle ragazze',cammino:'Molto a piedi',veloce:'Veloce'};
+const DAYS={sab:{n:'Sabato 5 dicembre',sub:'Arrivo verso le 11. Giornata in Città Alta.',d:5},dom:{n:'Domenica 6 dicembre',sub:'Città Bassa e partenza tra le 16 e le 17.',d:6}};
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Bergamo');
+const S=[
+{id:'sab-11',day:'sab',t:'11:00',title:'Arrivo e prima esplorazione',hint:'Parcheggiate in Città Bassa: la Città Alta è ZTL.',o:[
+ {k:'A',n:'Città Alta classica',tg:['cammino'],w:'Funicolare da Viale Vittorio Emanuele II',du:'circa 2 ore',q:'Funicolare Città Alta',d:"Salite in funicolare fino a Piazza Mercato delle Scarpe, poi a piedi lungo Via Gombito e la Corsarola fino a Piazza Vecchia, con la fontana Contarini, il Palazzo della Ragione e la Biblioteca Angelo Mai. Passando sotto i portici si arriva in Piazza Duomo: Cappella Colleoni e Basilica di Santa Maria Maggiore.",tip:"Le chiese possono chiudere all'ora di pranzo: se trovate chiuso, tornateci nel pomeriggio."},
+ {k:'B',n:'Salita a piedi a Porta San Giacomo',tg:['cammino','ragazze'],w:'Porta San Giacomo, sulle Mura',du:'circa 2 ore',q:'Porta San Giacomo',d:"Invece della funicolare salite a piedi fino a Porta San Giacomo, la porta di marmo bianco sulle Mura veneziane: è il punto delle foto più belle sulla Città Bassa. Una volta dentro, scendete per Via San Giacomo e Via Gombito fino a Piazza Vecchia.",tip:"È in salita: fatevi guidare dal percorso a piedi di Maps."},
+ {k:'C',n:'Prima la Città Bassa',tg:['coperto'],w:'Sentierone e Via XX Settembre',du:'1–2 ore',q:'Sentierone',d:"Se piove o arrivate tardi, partite dal centro basso: il Sentierone con il Teatro Donizetti, i portici e Via XX Settembre con i negozi. La Città Alta la fate dopo pranzo.",tip:"Dal Sentierone la funicolare per la Città Alta è a una decina di minuti a piedi."}]},
+{id:'sab-13',day:'sab',t:'13:00',title:'Pranzo',o:[
+ {k:'A',n:'Trattoria tipica in Città Alta',tg:['coperto'],w:'Corsarola e dintorni',du:'1 ora e mezza',q:'Via Gombito',d:"Casoncelli (ravioli con burro, salvia e pancetta), polenta e formaggi delle valli come taleggio, Branzi e formai de mut.",tip:"Prenotate: con due famiglie e il ponte vicino i locali si riempiono."},
+ {k:'B',n:'Pranzo veloce sulla Corsarola',tg:['ragazze','veloce'],w:'Via Gombito, Via Colleoni',du:'45 minuti',q:'Via Colleoni',d:"Focaccia, pizza al taglio o panini da mangiare passeggiando. Resta più tempo per girare.",tip:"Lasciate spazio per la merenda dalla Marianna più tardi."},
+ {k:'C',n:'Pranzo in Città Bassa',tg:['coperto'],w:'Centro, zona Sentierone',du:'1 ora',q:'Via XX Settembre',d:"Se la mattina siete rimasti in basso, pranzate lì e salite subito dopo in funicolare.",tip:""}]},
+{id:'sab-1430',day:'sab',t:'14:30',title:'Pomeriggio in Città Alta',o:[
+ {k:'A',n:'Campanone, Rocca e Mura',tg:['cammino','ragazze'],w:'Piazza Vecchia, poi la Rocca',du:'1 ora e mezza',q:'Campanone Torre Civica',d:"Salite sul Campanone, la Torre Civica di Piazza Vecchia, che ha l'ascensore: dall'alto si vede tutta la città. Poi la Rocca con il Parco della Rimembranza e un tratto delle Mura veneziane, patrimonio UNESCO, fino a Colle Aperto.",tip:"Controllate l'orario invernale del Campanone."},
+ {k:'B',n:'Un museo al caldo',tg:['coperto'],w:'Piazza Cittadella o Piazza Vecchia',du:'1 ora',q:'Museo di Scienze Naturali Enrico Caffi',d:"Il Museo di Scienze Naturali Caffi in Piazza Cittadella ha scheletri, animali e minerali. In alternativa il Palazzo del Podestà, sede del Museo delle storie di Bergamo, racconta la città nel Cinquecento.",tip:""},
+ {k:'C',n:'Giro libero',tg:['ragazze'],w:'Corsarola e Piazza Vecchia',du:'1 ora',q:'Piazza Vecchia',d:"Le ragazze girano la Corsarola da sole tra negozietti, foto e dolci, mentre i genitori si prendono un caffè in Piazza Vecchia.",tip:"Fissate un orario e un punto di ritrovo, per esempio sotto il Palazzo della Ragione."}]},
+{id:'sab-16',day:'sab',t:'16:00',title:'Tramonto',hint:"Il sole tramonta verso le 16:40: è la fascia da non spostare. In ogni caso, passate dalla Marianna a Colle Aperto, dove è nata la stracciatella.",o:[
+ {k:'A',n:'Castello di San Vigilio',tg:['ragazze','cammino'],w:'Funicolare da Colle Aperto',du:'1 ora e mezza',q:'Castello di San Vigilio',d:"La funicolare di San Vigilio parte da Colle Aperto. Dall'arrivo pochi minuti a piedi portano al castello: si vedono la Città Alta intera e la pianura, e nelle giornate limpide anche gli Appennini.",tip:"Con la coda alla funicolare, salite almeno mezz'ora prima del tramonto."},
+ {k:'B',n:'Tramonto dalle Mura',tg:['veloce'],w:'Mura verso Porta San Giacomo',du:'45 minuti',q:'Mura venete Bergamo',d:"Senza salire a San Vigilio: il tratto di Mura tra Colle Aperto e Porta San Giacomo guarda verso ovest e sud, con la pianura che si accende.",tip:""},
+ {k:'C',n:'Cioccolata al caldo',tg:['coperto','veloce'],w:'Città Alta',du:'45 minuti',q:'La Marianna Colle Aperto',d:"Con nebbia o pioggia il panorama non vale la salita: meglio una cioccolata in un bar della Città Alta e la stracciatella della Marianna.",tip:""}]},
+{id:'sab-18',day:'sab',t:'18:00',title:'Natale e aperitivo',o:[
+ {k:'A',n:'Villaggio di Natale',tg:['ragazze'],w:'Piazzale Alpini, vicino alla stazione',du:'1 ora',q:'Piazzale Alpini',d:"Il mercatino Villaggio di Natale di Piazzale Alpini, con casette, luci e cose da mangiare. Aperto dalle 9:30 alle 20.",tip:"Chiude alle 20: arrivateci entro le 19."},
+ {k:'B',n:'Shopping in centro',tg:['ragazze','coperto'],w:'Via XX Settembre',du:'1–2 ore',q:'Via XX Settembre',d:"La via dello shopping di Bergamo, con le vetrine di Natale. Le ragazze possono girare da sole mentre i genitori si fermano per un aperitivo.",tip:""},
+ {k:'C',n:'Pausa in hotel',tg:['coperto'],w:'Hotel',du:'1 ora',q:'Bergamo centro',d:"Una doccia e un'ora di riposo prima di cena. Dopo una giornata di salite non è tempo perso.",tip:""},
+ {k:'D',n:'Oriocenter di sera',tg:['ragazze','coperto'],w:"Orio al Serio, vicino all'aeroporto",du:'2–3 ore, cena compresa',q:'Oriocenter',d:"Se domenica volete tenervi il pomeriggio per altro, il centro commerciale si può fare il sabato sera: shopping e poi cena in uno dei tanti ristoranti all'interno. Dal centro di Bergamo sono circa 15 minuti in auto.",tip:"Il sabato sera, con il Natale vicino, c'è molta gente: controllate l'orario di chiusura dei negozi."}]},
+{id:'sab-20',day:'sab',t:'20:00',title:'Cena e serata',o:[
+ {k:'A',n:'Cena in Città Alta',tg:[],w:'Città Alta',du:'2 ore',q:'Città Alta',d:"Di sera la Città Alta illuminata è bellissima e più tranquilla.",tip:"Prenotate e controllate l'orario dell'ultima funicolare per scendere."},
+ {k:'B',n:'Cena in Città Bassa',tg:['coperto'],w:'Centro',du:'1 ora e mezza',q:'Bergamo centro',d:"La scelta più comoda se siete stanchi o se l'hotel è in basso.",tip:""},
+ {k:'C',n:'Mura di notte e i 100 rintocchi',tg:['ragazze','cammino'],w:'Mura e Piazza Vecchia',du:'1 ora',q:'Piazza Vecchia',d:"Dopo cena, passeggiata sulle Mura illuminate. Alle 22 il Campanone suona 100 rintocchi: un tempo segnalava la chiusura delle porte della città.",tip:""}]},
+{id:'dom-0930',day:'dom',t:'9:30',title:'Mattina',o:[
+ {k:'A',n:'Accademia Carrara',tg:['coperto'],w:'Piazza Giacomo Carrara',du:'1–1,5 ore',q:'Accademia Carrara',d:"Una delle pinacoteche più belle d'Italia: Raffaello, Botticelli, Mantegna, Lotto e Moroni. Fino al 31 dicembre c'è anche il progetto di Chiara Camoni, arte contemporanea.",tip:"Per le ragazze: sceglietevi tre quadri a testa e raccontateveli."},
+ {k:'B',n:'Escape room',tg:['ragazze','coperto'],w:'Diverse sedi in città',du:'1 ora e mezza',q:'escape room',d:"Due famiglie in sfida, o tutti insieme in squadra. Di solito piace molto a quell'età.",tip:"Va prenotata in anticipo."},
+ {k:'C',n:'Città Alta di mattina',tg:['cammino'],w:'Città Alta',du:'2 ore',q:'Città Alta',d:"Per vedere quello che sabato è saltato, con meno gente rispetto al pomeriggio.",tip:""},
+ {k:'D',n:'Mattina lenta',tg:['coperto','veloce'],w:'Pasticceria in centro',du:'quanto serve',q:'pasticceria',d:"Si dorme di più e si fa una lunga colazione tutti insieme.",tip:""}]},
+{id:'dom-12',day:'dom',t:'12:00',title:'Pranzo',o:[
+ {k:'A',n:'Pranzo in Città Bassa',tg:['coperto'],w:'Centro',du:'1 ora e mezza',q:'Bergamo centro',d:"Poi un dolce tipico: la polenta e osei, una cupola di pan di Spagna e crema ricoperta di marzapane giallo con gli uccellini di cioccolato.",tip:""},
+ {k:'B',n:"Pranzo all'Oriocenter",tg:['ragazze','coperto'],w:'Orio al Serio',du:'1 ora',q:'Oriocenter',d:"Comodo se il pomeriggio lo passate lì: i ristoranti e i fast food del centro commerciale accontentano tutti.",tip:""}]},
+{id:'dom-1430',day:'dom',t:'14:30',title:'Ultima tappa',o:[
+ {k:'A',n:'Oriocenter',tg:['ragazze','coperto'],w:"Orio al Serio, vicino all'aeroporto",du:'1–2 ore',q:'Oriocenter',d:"Uno dei centri commerciali più grandi d'Italia, con centinaia di negozi tra abbigliamento, sport, tecnologia e cosmetica, e una grande area ristoranti. È di fronte all'aeroporto e vicino al casello di Bergamo dell'A4: comodo come ultima tappa prima di partire.",tip:"È enorme: decidete un punto e un orario di ritrovo, così le ragazze possono girare per conto loro. Domenica pomeriggio a dicembre il parcheggio si riempie: arrivate presto."},
+ {k:'B',n:'Mercatino di Seriate',tg:[],w:'Piazza Donatori di Sangue, Seriate',du:'1 ora',q:'Piazza Donatori di Sangue, Seriate',d:"Mercatino di Santa Lucia, dalle 9 alle 19, con hobbisti e artigiani. Seriate è a pochi minuti dalla città.",tip:""},
+ {k:'C',n:'Ultimo giro in centro',tg:['veloce'],w:'Piazzale Alpini e Via XX Settembre',du:'1 ora',q:'Piazzale Alpini',d:"Un ultimo passaggio al Villaggio di Natale e in Via XX Settembre, poi in macchina.",tip:""}]},
+{id:'dom-16',day:'dom',t:'16:00',title:'Partenza',o:[
+ {k:'A',n:'Si riparte',tg:[],w:'',du:'',q:'',d:"Prima di salire in macchina: una foto di gruppo, i bagagli e un ultimo controllo che non manchi niente in hotel.",tip:""}]}
+];
+const KEY='bg-weekend-2026';
+let st={pick:{},done:{},open:{},notes:{},f:null};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)st=Object.assign(st,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const at=s=>{const[h,m]=s.t.split(':').map(Number);return new Date(2026,11,DAYS[s.day].d,h,m)};
+const nowIdx=()=>{const n=new Date();if(n<at(S[0]))return -1;if(n>new Date(2026,11,6,18,0))return -2;let i=0;S.forEach((s,j)=>{if(at(s)<=n)i=j});return i};
+const fits=o=>!st.f||(st.f==='stanchi'?!o.tg.includes('cammino'):o.tg.includes(st.f));
+const slotDone=s=>s.o.some(o=>st.done[s.id+':'+o.k]);
+const tl=document.getElementById('tl');
+function render(){
+  const ni=nowIdx();let h='',last='';
+  S.forEach((s,i)=>{
+    if(s.day!==last){last=s.day;h+=`<h2 class="dayh" id="d-${s.day}">${DAYS[s.day].n}<small>${DAYS[s.day].sub}</small></h2>`}
+    const open=st.open[s.id]||st.pick[s.id]||'',o=s.o.find(x=>x.k===open);
+    const pk=s.o.find(x=>x.k===st.pick[s.id]);
+    h+=`<section class="slot${slotDone(s)?' done':''}${i===ni?' now':''}" id="${s.id}" data-i="${i}"><div class="time"><span>${s.t}</span></div><i class="dot"></i><div class="card">
+    <div class="ch"><h3>${s.title}</h3>${i===ni?'<span class="badge">Adesso</span>':''}${slotDone(s)?'<span class="badge g">Fatto</span>':pk?`<span class="badge">Scelta ${pk.k}</span>`:''}</div>
+    ${s.hint?`<p class="hint">${s.hint}</p>`:''}
+    <div class="opts">${s.o.map(x=>{const id=s.id+':'+x.k;const c=['opt',x.k===open?'sel':'',st.pick[s.id]===x.k?'pick':'',st.done[id]?'fin':'',st.f?(fits(x)?'match':'dim'):''].join(' ');return `<button class="${c}" data-s="${s.id}" data-k="${x.k}" aria-expanded="${x.k===open}"><b>${st.done[id]?'✓':x.k}</b>${x.n}</button>`}).join('')}</div>
+    ${o?detail(s,o):`<p class="hint">Tocca un'opzione per leggere i dettagli.</p>`}
+    <div class="notes"><label for="n-${s.id}">Note (prenotazioni, ritrovi…)</label><textarea id="n-${s.id}" data-n="${s.id}" rows="1"></textarea></div>
+    </div></section>`;
+  });
+  tl.innerHTML=h;
+  tl.querySelectorAll('textarea').forEach(t=>{t.value=st.notes[t.dataset.n]||''});
+  const d=S.filter(slotDone).length;
+  document.getElementById('pbar').style.width=(d/S.length*100)+'%';
+  document.getElementById('ptxt').textContent=d+' di '+S.length+' fasce fatte';
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(st.f===c.dataset.f)));
+  watch();
+}
+function detail(s,o){
+  const id=s.id+':'+o.k,p=st.pick[s.id]===o.k,dn=!!st.done[id];
+  return `<div class="det"><h4>${o.k}. ${o.n}</h4>
+  ${o.w||o.du?`<div class="meta">${o.w?`<span>${o.w}</span>`:''}${o.du?`<span>${o.du}</span>`:''}</div>`:''}
+  ${o.tg.length?`<div class="tags">${o.tg.map(t=>`<span class="tag">${TAG[t]}</span>`).join('')}</div>`:''}
+  <p>${o.d}</p>${o.tip?`<p class="tip">${o.tip}</p>`:''}
+  <div class="acts"><button class="btn${p?' on':''}" data-a="pick" data-s="${s.id}" data-k="${o.k}">${p?'Scelta':'Scegliamo questa'}</button>
+  <button class="btn${dn?' ok':''}" data-a="done" data-s="${s.id}" data-k="${o.k}">${dn?'✓ Fatto':'Segna come fatto'}</button>
+  ${o.q?`<a class="btn ln" href="${M(o.q)}" target="_blank" rel="noopener">Mappa</a>`:''}</div></div>`;
+}
+tl.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset.s,k=b.dataset.k;
+  if(b.dataset.a==='pick'){st.pick[s]=st.pick[s]===k?undefined:k}
+  else if(b.dataset.a==='done'){const id=s+':'+k;st.done[id]=!st.done[id];if(st.done[id])st.pick[s]=k}
+  else if(k){st.open[s]=st.open[s]===k?'-':k}
+  else return;
+  save();const y=b.closest('.slot').getBoundingClientRect().top;render();
+  const n=document.getElementById(s);window.scrollBy(0,n.getBoundingClientRect().top-y);
+});
+tl.addEventListener('input',e=>{const t=e.target;if(t.dataset.n){st.notes[t.dataset.n]=t.value;save()}});
+document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st.f=st.f===c.dataset.f?null:c.dataset.f;save();render()});
+let cur=0,obs=null;
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));document.getElementById(S[i].id).scrollIntoView({block:'start'});cur=i;bar()};
+function bar(){
+  const s=S[cur],ni=nowIdx();
+  document.getElementById('ntitle').textContent=ni>=0&&ni!==cur?'Vai ad adesso':(DAYS[s.day].n.split(' ')[0]+' '+s.t);
+  document.getElementById('nsub').textContent=ni>=0&&ni!==cur?S[ni].day==='sab'?'Sabato '+S[ni].t:'Domenica '+S[ni].t:s.title+' · '+(cur+1)+'/'+S.length;
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===S.length-1;
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.d===s.day&&!infoVis));
+}
+let infoVis=false;
+function watch(){
+  if(obs)obs.disconnect();
+  obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){if(en.target.id==='info'){infoVis=true}else{cur=+en.target.dataset.i;infoVis=false}}});bar();document.querySelectorAll('.tabs a').forEach(a=>{if(infoVis)a.classList.toggle('on',a.dataset.d==='info')})},{rootMargin:'-30% 0px -60% 0px'});
+  tl.querySelectorAll('.slot').forEach(n=>obs.observe(n));obs.observe(document.getElementById('info'));
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('now').onclick=()=>{const ni=nowIdx();go(ni>=0?ni:ni===-2?S.length-1:0)};
+document.addEventListener('keydown',e=>{if(e.target.matches('textarea'))return;if(e.key==='ArrowRight'||e.key==='ArrowDown'&&e.altKey){go(cur+1)}if(e.key==='ArrowLeft'){go(cur-1)}});
+let undoSt=null,tmr=0;const toast=document.getElementById('toast');
+document.getElementById('reset').onclick=()=>{undoSt=JSON.stringify(st);st={pick:{},done:{},open:{},notes:{},f:null};save();render();document.getElementById('tmsg').textContent='Scelte e note azzerate.';toast.classList.add('show');clearTimeout(tmr);tmr=setTimeout(()=>toast.classList.remove('show'),7000)};
+document.getElementById('undo').onclick=()=>{if(undoSt){st=JSON.parse(undoSt);save();render()}toast.classList.remove('show')};
+render();
+const start=()=>{const hs=location.hash.slice(1),i=S.findIndex(s=>s.id===hs);if(i>=0){go(i);return}if(hs)return;const ni=nowIdx();if(ni>=0)go(ni);else bar()};
+start();
+window.addEventListener('hashchange',()=>{const i=S.findIndex(s=>s.id===location.hash.slice(1));if(i>=0){cur=i;bar()}});
+}
+</script>
+</body>
+</html>
